@@ -1,0 +1,70 @@
+schema_version: 1
+
+context:
+  version: "0.25.1"
+
+package:
+  name: diagrams
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/diagrams/diagrams-${{ version }}.tar.gz
+  sha256: 87480ba0b2d26987a69f7d553aa0cb1cebf1406adc03fef7031bdfff026bfc51
+  patches:
+    - 0001-chore-move-pre-commit-from-runtime-to-dev-dependenci.patch
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - diagrams = diagrams.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - jinja2 >=2.10,<4.0
+    - python-graphviz >=0.13.2,<0.21.0
+
+tests:
+  - python:
+      imports:
+        - diagrams
+        - diagrams.alibabacloud
+        - diagrams.aws
+        - diagrams.azure
+        - diagrams.base
+        - diagrams.custom
+        - diagrams.gcp
+        - diagrams.k8s
+        - diagrams.oci
+        - diagrams.onprem
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - package_contents:
+      files:
+        - site-packages/resources/aws/compute/ec2.png
+
+about:
+  homepage: https://diagrams.mingrammer.com
+  documentation: https://diagrams.mingrammer.com/
+  repository: https://github.com/mingrammer/diagrams
+  license: MIT
+  license_file: LICENSE
+  summary: Diagram as Code
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - oblute
+    - rluria14
+    - ndmaxar
+    - dhirschfeld
+    - dbast
