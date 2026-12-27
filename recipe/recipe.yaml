@@ -10,8 +10,6 @@ package:
 source:
   url: https://pypi.org/packages/source/d/diagrams/diagrams-${{ version }}.tar.gz
   sha256: e7398ad9016aa2f25b27b9bea19b38b9b82935a11952729b631c2bcdd5016806
-  patches:
-    - 0001-chore-move-pre-commit-from-runtime-to-dev-dependenci.patch
 
 build:
   number: 0
